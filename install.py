@@ -91,7 +91,9 @@ def create_launcher(dest):
         print(f"✅  Lanceur créé : {bat_path}")
         print(f"🖥️   Raccourci Bureau : {shortcut}")
         print(
-            f"\n👉  Lance le jeu avec :\n    {bat_path}\n    — ou double-clique sur l'icône du Bureau")
+            f"\n👉  Lance le jeu avec :\n    {bat_path}\n"
+            "    — ou double-clique sur l'icône du Bureau"
+        )
 
     else:
         sh_path = os.path.join(dest, f"{APP_NAME}.sh")

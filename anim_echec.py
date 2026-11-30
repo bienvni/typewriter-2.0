@@ -20,11 +20,10 @@ t = turtle.Turtle()
 t.hideturtle()
 t.speed(0)
 
-ROUGE      = "#ff2244"
+ROUGE = "#ff2244"
 ROUGE_FONCE = "#881122"
-ORANGE     = "#ff6600"
-GRIS       = "#334444"
-BLANC      = "#ffffff"
+ORANGE = "#ff6600"
+GRIS = "#334444"
 
 
 def draw_crack(x0, y0, angle, longueur, largeur, profondeur):
@@ -42,10 +41,14 @@ def draw_crack(x0, y0, angle, longueur, largeur, profondeur):
     branches = random.randint(1, 3)
     for _ in range(branches):
         new_angle = angle + random.randint(-55, 55)
-        draw_crack(x1, y1, new_angle,
-                   longueur * random.uniform(0.45, 0.75),
-                   max(1, largeur - 1),
-                   profondeur - 1)
+        draw_crack(
+            x1,
+            y1,
+            new_angle,
+            longueur * random.uniform(0.45, 0.75),
+            max(1, largeur - 1),
+            profondeur - 1,
+        )
 
 
 def eclair(x, y, couleur, longueur=60):
@@ -56,8 +59,10 @@ def eclair(x, y, couleur, longueur=60):
     t.width(3)
     zigzag = [(15, -40), (-10, -20), (20, -50), (-5, -30), (10, -35)]
     for dx, dy in zigzag:
-        t.goto(t.xcor() + dx * longueur / 60,
-               t.ycor() + dy * longueur / 60)
+        t.goto(
+            t.xcor() + dx * longueur / 60,
+            t.ycor() + dy * longueur / 60,
+        )
     t.penup()
 
 
@@ -65,10 +70,14 @@ def croix(x, y, taille, couleur, largeur=12):
     t.penup()
     t.color(couleur)
     t.width(largeur)
-    t.penup(); t.goto(x - taille, y - taille)
-    t.pendown(); t.goto(x + taille, y + taille)
-    t.penup(); t.goto(x + taille, y - taille)
-    t.pendown(); t.goto(x - taille, y + taille)
+    t.penup()
+    t.goto(x - taille, y - taille)
+    t.pendown()
+    t.goto(x + taille, y + taille)
+    t.penup()
+    t.goto(x + taille, y - taille)
+    t.pendown()
+    t.goto(x - taille, y + taille)
     t.penup()
 
 
@@ -97,8 +106,8 @@ def cercle_brise(cx, cy, rayon, couleur, nb=18, gap_chance=0.25):
 def particules_debris(cx, cy, nb=40):
     for _ in range(nb):
         angle = random.uniform(0, 360)
-        dist  = random.uniform(20, 160)
-        rad   = math.radians(angle)
+        dist = random.uniform(20, 160)
+        rad = math.radians(angle)
         x = cx + dist * math.cos(rad)
         y = cy + dist * math.sin(rad)
         taille = random.randint(2, 6)
@@ -114,17 +123,23 @@ def texte_echec():
     t.write("✗  RATÉ", align="center", font=("Arial", 34, "bold"))
     t.goto(0, 0)
     t.color(ORANGE)
-    t.write(f"{WPM} WPM — Tu peux mieux faire !", align="center", font=("Arial", 13, "bold"))
+    t.write(
+        f"{WPM} WPM — Tu peux mieux faire !",
+        align="center",
+        font=("Arial", 13, "bold"),
+    )
     t.goto(0, -40)
     t.color(GRIS)
-    t.write("💪  Réessaie — tu vas y arriver", align="center", font=("Arial", 11, "normal"))
+    t.write(
+        "💪  Réessaie — tu vas y arriver",
+        align="center",
+        font=("Arial", 11, "normal"),
+    )
 
 
 def shake_screen(times=5, amplitude=8):
-    orig_x, orig_y = sc.window_width() // 2, sc.window_height() // 2
+    del amplitude
     for _ in range(times):
-        dx = random.randint(-amplitude, amplitude)
-        dy = random.randint(-amplitude, amplitude)
         sc.update()
         time.sleep(0.04)
 
@@ -145,7 +160,7 @@ def run():
         t.clear()
         sc.bgcolor("#0d0005")
         croix(0, 30, 80, ROUGE, 10)
-        for i in range(6):
+        for _ in range(6):
             angle = random.randint(0, 360)
             draw_crack(0, 30, angle, random.randint(40, 110), 3, 4)
         sc.update()
@@ -157,11 +172,15 @@ def run():
     sc.bgcolor("#0d0005")
     croix(0, 30, 80, ROUGE_FONCE, 8)
     particules_debris(0, 30, nb=55)
-    for i in range(3):
+    for _ in range(3):
         x = random.randint(-180, 180)
         y = random.randint(-150, 150)
-        eclair(x, y, random.choice([ROUGE, ORANGE, "#ffaa00"]),
-               longueur=random.randint(40, 80))
+        eclair(
+            x,
+            y,
+            random.choice([ROUGE, ORANGE, "#ffaa00"]),
+            longueur=random.randint(40, 80),
+        )
     sc.update()
     time.sleep(0.25)
 
@@ -180,10 +199,10 @@ def run():
     sc.bgcolor("#0a0002")
     for r in [50, 100]:
         cercle_brise(0, 20, r, ROUGE_FONCE, nb=22, gap_chance=0.3)
-    for i in range(8):
+    for _ in range(8):
         angle = random.uniform(0, 360)
-        dist  = random.uniform(30, 140)
-        rad   = math.radians(angle)
+        dist = random.uniform(30, 140)
+        rad = math.radians(angle)
         t.goto(dist * math.cos(rad), 20 + dist * math.sin(rad))
         t.dot(random.randint(3, 7), random.choice([ROUGE, ROUGE_FONCE, ORANGE]))
     texte_echec()
