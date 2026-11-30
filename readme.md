@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![CI](https://github.com/OXFAM-MONS/typewriter-2.0/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/bienvni/typewriter-2.0/actions/workflows/ci.yml/badge.svg)
 
 ---
 
@@ -27,7 +27,7 @@
 ```
 ╔══════════════════════════════════════════╗
 ║  ⌨ TYPING MASTER PRO                    ║
-║  Niveau: 2   Temps: 4.3s   WPM: 28      ║
+║  Niveau: 2   Temps: 4.3s   WPM: 28       ║
 ║                                          ║
 ║  [ python est un langage puissant ]      ║
 ║  *** *** * ** ******* *******            ║
@@ -35,13 +35,21 @@
 ║           [ ▶ DÉMARRER ]                ║
 ║                                          ║
 ║  CLAVIER:                                ║
-║  A Z [E] R T Y U I O P                  ║
-║   Q S D F G H J K L M                   ║
+║  A Z [E] R T Y U I O P                   ║
+║   Q S D F G H J K L M                    ║
 ║      W X C V B N                         ║
 ║         [  ESPACE  ]                     ║
 ╚══════════════════════════════════════════╝
 ```
+---
+![alt image1](<carpture_ecran/Capture0 - Copie (2).png>)
+![alt mode aveugle](<carpture_ecran/Capture0 - Copie (3).png>)
+![alt image](<carpture_ecran/Capture0 - Copie (4).png>)
+![alt victoire](<carpture_ecran/Capture0 - Copie (6).png>)
+![alt image](<carpture_ecran/Capture0 - Copie.png>)
+![alt echec](carpture_ecran/Capture0.png)
 
+---
 ---
 
 ## 🚀 Installation rapide (1 commande)
@@ -49,26 +57,26 @@
 ### Windows (PowerShell / cmd)
 
 ```powershell
-python -c "import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/OXFAM-MONS/typewriter-2.0/main/install.py').read())"
+python -c "import urllib.request; exec(urllib.request.urlopen('https://raw.githubusercontent.com/bienvni/typewriter-2.0/main/install.py').read())"
 ```
 
 Ou télécharge et lance directement :
 
 ```cmd
-curl -O https://raw.githubusercontent.com/OXFAM-MONS/typewriter-2.0/main/install.py
+curl -O https://raw.githubusercontent.com/bienvni/typewriter-2.0/main/install.py
 python install.py
 ```
 
 ### Linux / macOS (Terminal)
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/OXFAM-MONS/typewriter-2.0/main/install.py | python3
+curl -sSL https://raw.githubusercontent.com/bienvni/typewriter-2.0/main/install.py | python3
 ```
 
 Ou :
 
 ```bash
-curl -O https://raw.githubusercontent.com/OXFAM-MONS/typewriter-2.0/main/install.py
+curl -O https://raw.githubusercontent.com/bienvni/typewriter-2.0/main/install.py
 python3 install.py
 ```
 
@@ -94,7 +102,7 @@ python3 install.py --remove
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/OXFAM-MONS/typewriter-2.0.git
+git clone https://github.com/bienvni/typewriter-2.0.git
 cd typewriter-2.0
 
 # 2. Vérifier Python (3.8+ requis)
@@ -201,6 +209,8 @@ git push origin feature/ma-fonctionnalite
 - 🌍 Phrases en anglais / espagnol
 - 🔊 Sons avec `pygame`
 - 💾 Sauvegarde du meilleur score (fichier JSON)
+-  et autre
+
 
 ---
 

@@ -10,6 +10,7 @@ PHRASES = {
         "la mer",
         "un arbre",
         "le ciel",
+        "bienvni"
     ],
     2: [
         "le chat dort sur le tapis",
