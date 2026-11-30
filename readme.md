@@ -42,13 +42,12 @@
 ╚══════════════════════════════════════════╝
 ```
 ---
-![alt image1](<carpture_ecran/Capture0 - Copie (2).png>)
+![alt image](<carpture_ecran/Capture0 - Copie.png>)
+![alt text](<carpture_ecran/Capture0 - Copie (7).png>)
 ![alt mode aveugle](<carpture_ecran/Capture0 - Copie (3).png>)
 ![alt image](<carpture_ecran/Capture0 - Copie (4).png>)
 ![alt victoire](<carpture_ecran/Capture0 - Copie (6).png>)
-![alt image](<carpture_ecran/Capture0 - Copie.png>)
-![alt echec](carpture_ecran/Capture0.png)
-
+![alt echec](<carpture_ecran/Capture0 - Copie (5).png>)
 ---
 ---
 
