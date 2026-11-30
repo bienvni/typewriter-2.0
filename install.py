@@ -26,6 +26,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, os.path.join(here, "main.py")], check=True)
 """
 
+
 def banner():
     print("\n" + "=" * 55)
     print("  ⌨  TYPING MASTER PRO — Installer")
@@ -89,7 +90,8 @@ def create_launcher(dest):
             f.write(f'@echo off\r\ncall "{bat_path}"\r\n')
         print(f"✅  Lanceur créé : {bat_path}")
         print(f"🖥️   Raccourci Bureau : {shortcut}")
-        print(f"\n👉  Lance le jeu avec :\n    {bat_path}\n    — ou double-clique sur l'icône du Bureau")
+        print(
+            f"\n👉  Lance le jeu avec :\n    {bat_path}\n    — ou double-clique sur l'icône du Bureau")
 
     else:
         sh_path = os.path.join(dest, f"{APP_NAME}.sh")

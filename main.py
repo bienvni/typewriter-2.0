@@ -45,10 +45,39 @@ class TypingGame:
 
         f_stats = tk.Frame(self.root, bg="#1e1e2f")
         f_stats.pack(pady=8)
-        self.l_niv  = tk.Label(f_stats, text="Niveau: 1",  bg="#1e1e2f", fg="#ffffff", font=("Consolas", 11))
-        self.l_time = tk.Label(f_stats, text="Temps: 0.0s", bg="#1e1e2f", fg="#ffcc00", font=("Consolas", 11))
-        self.l_wpm  = tk.Label(f_stats, text="WPM: 0",     bg="#1e1e2f", fg="#00ffaa", font=("Consolas", 11, "bold"))
-        self.l_best = tk.Label(f_stats, text="Meilleur: 0 WPM", bg="#1e1e2f", fg="#ff88ff", font=("Consolas", 10))
+        self.l_niv = tk.Label(
+            f_stats,
+            text="Niveau: 1",
+            bg="#1e1e2f",
+            fg="#ffffff",
+            font=(
+                "Consolas",
+                11))
+        self.l_time = tk.Label(
+            f_stats,
+            text="Temps: 0.0s",
+            bg="#1e1e2f",
+            fg="#ffcc00",
+            font=(
+                "Consolas",
+                11))
+        self.l_wpm = tk.Label(
+            f_stats,
+            text="WPM: 0",
+            bg="#1e1e2f",
+            fg="#00ffaa",
+            font=(
+                "Consolas",
+                11,
+                "bold"))
+        self.l_best = tk.Label(
+            f_stats,
+            text="Meilleur: 0 WPM",
+            bg="#1e1e2f",
+            fg="#ff88ff",
+            font=(
+                "Consolas",
+                10))
         self.l_niv .grid(row=0, column=0, padx=14)
         self.l_time.grid(row=0, column=1, padx=14)
         self.l_wpm .grid(row=0, column=2, padx=14)
@@ -100,7 +129,17 @@ class TypingGame:
 
         arrondi.bouton_arrondi(self.root, "▶ DÉMARRER", self.demarrer, w=200, h=42)
 
-        tk.Label(self.root, text="─── CLAVIER ───", bg="#1e1e2f", fg="#444466", font=("Arial", 9)).pack(pady=(10, 0))
+        tk.Label(
+            self.root,
+            text="─── CLAVIER ───",
+            bg="#1e1e2f",
+            fg="#444466",
+            font=(
+                "Arial",
+                9)).pack(
+            pady=(
+                10,
+                0))
         self.clavier_visuel = clavier.ClavierVisuel(self.root)
 
     def toggle_clavier(self):
@@ -139,7 +178,9 @@ class TypingGame:
             couleur = "#00ff88" if correct else "#ff5555"
             self.label_frappe.config(text=texte, fg=couleur)
         else:
-            self.label_frappe.config(text=self.frappe_reelle, fg="#00ff88" if correct else "#ff5555")
+            self.label_frappe.config(
+                text=self.frappe_reelle,
+                fg="#00ff88" if correct else "#ff5555")
 
         if self.mode_clavier.get():
             self.clavier_visuel.allumer_prochaine(self.phrase_actuelle, self.frappe_reelle)
@@ -171,7 +212,9 @@ class TypingGame:
                     self.l_niv.config(text=f"Niveau: {self.niveau}")
                     self.root.after(2000, self.demarrer)
                 else:
-                    self.msg.config(text="🏆 CHAMPION ! Tu as terminé tous les niveaux !", fg="#00ffcc")
+                    self.msg.config(
+                        text="🏆 CHAMPION ! Tu as terminé tous les niveaux !",
+                        fg="#00ffcc")
             else:
                 self.msg.config(text=f"❌  {wpm} WPM — Réessaie !", fg="#ff5555")
                 animations.echec(wpm)
@@ -186,4 +229,4 @@ class TypingGame:
 if __name__ == "__main__":
     root = tk.Tk()
     app = TypingGame(root)
-    root.mainloop() 
+    root.mainloop()

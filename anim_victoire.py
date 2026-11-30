@@ -144,7 +144,8 @@ def run():
         sc.update()
         sc.ontimer(lambda: None, 220)
         turtle.update()
-        import time; time.sleep(0.22)
+        import time
+        time.sleep(0.22)
 
     # Vague 2 — anneaux + étoiles
     t.clear()
@@ -160,14 +161,16 @@ def run():
         c = random.choice(COULEURS_FEU)
         etoile_5(x, y, random.randint(14, 28), c)
     sc.update()
-    import time; time.sleep(0.3)
+    import time
+    time.sleep(0.3)
 
     # Vague 3 — spirale confetti
     t.clear()
     draw_star_bg()
     spirale_confetti()
     sc.update()
-    import time; time.sleep(0.2)
+    import time
+    time.sleep(0.2)
 
     # Affichage final avec score
     t.clear()
@@ -179,7 +182,8 @@ def run():
         fusee(x, y, c, nb_branches=14, longueur=70)
     texte_wpm()
     sc.update()
-    import time; time.sleep(2.8)
+    import time
+    time.sleep(2.8)
 
 
 run()
