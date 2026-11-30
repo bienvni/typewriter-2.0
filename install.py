@@ -23,15 +23,8 @@ ENTRY_SCRIPT = """\
 #!/usr/bin/env python3
 import subprocess, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
-subprocess.run([sys.executable, os.path.join(here, "main.py")])
+subprocess.run([sys.executable, os.path.join(here, "main.py")], check=True)
 """
-
-ENTRY_BAT = """\
-@echo off
-python "%~dp0main.py"
-pause
-"""
-
 
 def banner():
     print("\n" + "=" * 55)
@@ -82,11 +75,18 @@ def create_launcher(dest):
     if system == "Windows":
         bat_path = os.path.join(dest, f"{APP_NAME}.bat")
         with open(bat_path, "w") as f:
-            f.write(ENTRY_BAT)
+            f.write(
+                "@echo off\n"
+                f'cd /d "{dest}"\n'
+                f'"{sys.executable}" "main.py"\n'
+                "pause\n"
+            )
 
         desktop = os.path.join(os.path.expanduser("~"), "Desktop")
+        os.makedirs(desktop, exist_ok=True)
         shortcut = os.path.join(desktop, f"{APP_NAME}.bat")
-        shutil.copy(bat_path, shortcut)
+        with open(shortcut, "w") as f:
+            f.write(f'@echo off\r\ncall "{bat_path}"\r\n')
         print(f"✅  Lanceur créé : {bat_path}")
         print(f"🖥️   Raccourci Bureau : {shortcut}")
         print(f"\n👉  Lance le jeu avec :\n    {bat_path}\n    — ou double-clique sur l'icône du Bureau")
