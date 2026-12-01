@@ -181,7 +181,7 @@ typewriter-2.0/
 
 | Dépendance | Version | Notes |
 |------------|---------|-------|
-| Python | 3.8+ | [python.org](https://www.python.org/downloads/) |
+| Python | 3.10+ | [python.org](https://www.python.org/downloads/) |
 | tkinter | stdlib | Inclus dans Python standard |
 | git | any | Pour l'installeur automatique |
 
