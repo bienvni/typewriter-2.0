@@ -2,7 +2,7 @@
 
 > **Entraîne ta vitesse de frappe — niveau par niveau, touche par touche.**
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![CI](https://github.com/bienvni/typewriter-2.0/actions/workflows/ci.yml/badge.svg)
