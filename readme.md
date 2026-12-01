@@ -135,7 +135,9 @@ typewriter-2.0/
 ├── anim_echec.py    # Animation Turtle d'échec
 ├── install.py       # Installeur multiplateforme (Windows / Linux / macOS)
 ├── readme.md        # Ce fichier
+├── readme_english.md # Version anglaise du README
 ├── comments.ipynb   # Cahier Jupyter avec tous les commentaires du code
+├── comment_in_english.ipynb # Version anglaise du cahier Jupyter
 └── .github/
     └── workflows/
         └── ci.yml   # Lint, smoke test et builds des releases
@@ -219,13 +221,21 @@ git push origin feature/ma-fonctionnalite
 ## 📝 Commentaires du code
 
 > Les commentaires détaillés, explications pédagogiques et analyses de chaque module
-> se trouvent dans **[`comments.ipynb`](comments.ipynb)** (Jupyter Notebook).
+> se trouvent dans **[`comments.ipynb`](comments.ipynb)** (français).
+> Une version anglaise complète est disponible dans
+> **[`comment_in_english.ipynb`](comment_in_english.ipynb)**.
 
-Pour l'ouvrir :
+Pour ouvrir la version française :
 
 ```bash
 pip install jupyter
 jupyter notebook comments.ipynb
+```
+
+Pour ouvrir la version anglaise :
+
+```bash
+jupyter notebook comment_in_english.ipynb
 ```
 
 ---
