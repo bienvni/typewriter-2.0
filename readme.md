@@ -19,6 +19,7 @@
 - ⏱️ **Chronomètre en direct** + calcul WPM automatique
 - 🎯 **Progression automatique** — le niveau monte quand tu atteins le seuil de vitesse
 - 🌈 **Interface sombre** moderne (dark mode natif)
+- 🎆 **Animations Turtle** distinctes pour la victoire et l'échec, dans des fenêtres séparées
 
 ---
 
@@ -129,13 +130,15 @@ typewriter-2.0/
 ├── phrases.py       # Base de données des phrases (niveaux 1 à 4)
 ├── clavier.py       # Widget clavier AZERTY lumineux
 ├── arrondi.py       # Bouton Canvas arrondi avec hover
-├── animations.py    # Effets sonores/visuels victoire / échec
+├── animations.py    # Lance les animations de résultat en sous-processus
+├── anim_victoire.py # Animation Turtle de victoire
+├── anim_echec.py    # Animation Turtle d'échec
 ├── install.py       # Installeur multiplateforme (Windows / Linux / macOS)
-├── README.md        # Ce fichier
+├── readme.md        # Ce fichier
 ├── comments.ipynb   # Cahier Jupyter avec tous les commentaires du code
 └── .github/
     └── workflows/
-        └── ci.yml   # Pipeline CI/CD GitHub Actions
+        └── ci.yml   # Lint, smoke test et builds des releases
 ```
 
 ---
