@@ -105,7 +105,7 @@ python3 install.py --remove
 git clone https://github.com/bienvni/typewriter-2.0.git
 cd typewriter-2.0
 
-# 2. Vérifier Python (3.8+ requis)
+# 2. Vérifier Python (3.10+ requis)
 python --version
 
 # 3. Lancer le jeu
