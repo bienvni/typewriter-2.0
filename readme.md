@@ -82,7 +82,7 @@ python3 install.py
 
 L'installeur va :
 
-1. Vérifier que Python 3.8+ est présent
+1. Vérifier que Python 3.10+ est présent
 2. Vérifier que `tkinter` est disponible
 3. Cloner ce dépôt dans `~/typing-master-pro/`
 4. Créer un **lanceur** (`.bat` sur Windows, lien symbolique `/usr/local/bin/typing-master-pro` sur Linux/macOS)
