@@ -99,7 +99,10 @@ def clone_or_update(dest):
     except RuntimeError as exc:
         if os.path.isdir(dest):
             shutil.rmtree(dest)
-        sys.exit(f"❌  Le clonage a échoué : {exc}\n    Vérifie ta connexion Internet puis relance l'installation.")
+        sys.exit(
+            f"❌  Le clonage a échoué : {exc}\n"
+            "    Vérifie ta connexion Internet puis relance l'installation."
+        )
 
     if not os.path.isfile(os.path.join(dest, "main.py")):
         sys.exit("❌  Installation incomplète : main.py est absent après le clonage.")
