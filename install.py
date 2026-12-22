@@ -16,8 +16,8 @@ import shutil
 import argparse
 
 APP_NAME = "typing-master-pro"
-REPO_URL = "https://github.com/bienvni/typewriter-2.0"
-REQUIRED_PYTHON = (3, 8)
+REPO_URL = "https://github.com/bienvni/typewriter-2.0.git"
+REQUIRED_PYTHON = (3, 10)
 
 ENTRY_SCRIPT = """\
 #!/usr/bin/env python3
@@ -60,14 +60,49 @@ def check_tkinter():
         sys.exit(1)
 
 
+def check_git():
+    git = shutil.which("git")
+    if not git:
+        sys.exit("❌  Git est introuvable. Installe Git, puis relance l'installation.")
+
+
+def run_git(args):
+    try:
+        result = subprocess.run(["git", *args], check=False)
+    except FileNotFoundError:
+        sys.exit("❌  Git est introuvable. Installe Git, puis relance l'installation.")
+    if result.returncode != 0:
+        raise RuntimeError(f"Git a échoué avec le code {result.returncode}.")
+
+
 def clone_or_update(dest):
     if os.path.isdir(os.path.join(dest, ".git")):
         print(f"🔄  Mise à jour du dépôt dans {dest} ...")
-        subprocess.run(["git", "-C", dest, "pull"], check=True)
-    else:
-        print(f"⬇️   Clonage dans {dest} ...")
-        os.makedirs(dest, exist_ok=True)
-        subprocess.run(["git", "clone", REPO_URL, dest], check=True)
+        try:
+            run_git(["-C", dest, "pull"])
+        except RuntimeError as exc:
+            sys.exit(f"❌  Impossible de mettre à jour le jeu : {exc}")
+        return
+
+    if os.path.isfile(os.path.join(dest, "main.py")):
+        print(f"ℹ️   Utilisation de l'installation locale déjà présente : {dest}")
+        return
+
+    if os.path.isdir(dest):
+        print("🧹  Nettoyage d'un dossier d'installation incomplet...")
+        shutil.rmtree(dest)
+
+    print(f"⬇️   Clonage dans {dest} ...")
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        run_git(["clone", REPO_URL, dest])
+    except RuntimeError as exc:
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        sys.exit(f"❌  Le clonage a échoué : {exc}\n    Vérifie ta connexion Internet puis relance l'installation.")
+
+    if not os.path.isfile(os.path.join(dest, "main.py")):
+        sys.exit("❌  Installation incomplète : main.py est absent après le clonage.")
 
 
 def create_launcher(dest):
@@ -149,6 +184,7 @@ def main():
 
     check_python()
     check_tkinter()
+    check_git()
     clone_or_update(args.dest)
     create_launcher(args.dest)
     print("\n🎉  Installation terminée ! Bonne pratique !")
